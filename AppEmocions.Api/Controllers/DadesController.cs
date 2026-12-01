@@ -1,4 +1,4 @@
-using AppEmocions.Api.Dtos.Movil;
+﻿using AppEmocions.Api.Dtos.Movil;
 using AppEmocions.Api.Data;
 using AppEmocions.Api.Dtos.Dades;
 using Microsoft.AspNetCore.Mvc;
@@ -46,5 +46,13 @@ public sealed class DadesController : ControllerBase
         }
 
         return Ok(new { importadas, ignoradas });
+    }
+
+    [HttpGet("exportar-csv")]
+    public async Task<IActionResult> ExportarCsv([FromQuery] DateTime? desde = null, [FromQuery] DateTime? hasta = null, [FromQuery] string? grupo = null)
+    {
+        string csv = await _repo.ObtenerMetricasCsvAsync(desde, hasta, grupo);
+        var bytes = System.Text.Encoding.UTF8.GetPreamble().Concat(System.Text.Encoding.UTF8.GetBytes(csv)).ToArray();
+        return File(bytes, "text/csv; charset=utf-8", $"metricas_poble_emocions_{DateTime.Now:yyyyMMdd_HHmm}.csv");
     }
 }

@@ -223,6 +223,24 @@ public static class ApiClient
 
     public static Task<ResumenCalidadDatosDto?> ObtenerCoherenciaDatosAsync(CancellationToken ct = default) =>
         _http.GetFromJsonAsync<ResumenCalidadDatosDto>("api/dades/coherencia", _jsonOpts, ct);
+
+    public static async Task<byte[]> ExportarMetricasCsvAsync(DateTime desde, DateTime hasta, string? grupo, CancellationToken ct = default)
+    {
+        string qGrupo = string.IsNullOrWhiteSpace(grupo) ? "" : Uri.EscapeDataString(grupo);
+        string url = $"api/dades/exportar-csv?desde={desde:yyyy-MM-dd}&hasta={hasta:yyyy-MM-dd}&grupo={qGrupo}";
+        return await _http.GetByteArrayAsync(url, ct);
+    }
+
+    public static async Task<(int Importadas, int Ignoradas)> ImportarSesionesDadesAsync(string jsonContenido, CancellationToken ct = default)
+    {
+        using var content = new System.Net.Http.StringContent(jsonContenido, System.Text.Encoding.UTF8, "application/json");
+        var resp = await _http.PostAsync("api/dades/importar", content, ct);
+        resp.EnsureSuccessStatusCode();
+        var doc = await resp.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>(_jsonOpts, ct);
+        int imp = doc.TryGetProperty("importadas", out var pImp) ? pImp.GetInt32() : 0;
+        int ign = doc.TryGetProperty("ignoradas", out var pIgn) ? pIgn.GetInt32() : 0;
+        return (imp, ign);
+    }
 }
 
 
