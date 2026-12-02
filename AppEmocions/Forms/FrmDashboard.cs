@@ -89,7 +89,17 @@ namespace AppEmocions.Forms
 
         private UserControl CrearModulo(string seccion)
         {
-            if (seccion == "Infants") return CrearModuloConEstado(new UcInfants()); if (seccion == "Comparativa") return CrearModuloConEstado(new UcComparativa()); if (seccion == "Abandonament") return CrearModuloConEstado(new UcAbandonament()); if (seccion == "Jocs") return new AppEmocions.Controls.UcJocs { Dock = DockStyle.Fill }; if (seccion == "Usuaris") return CrearModuloConEstado(new UcUsuaris()); if (seccion == "Dades") return CrearModuloConEstado(new UcDades()); if (seccion == "Tauler")
+            if (seccion == "Infants") return CrearModuloConEstado(new UcInfants());
+            if (seccion == "Comparativa") return CrearModuloConEstado(new UcComparativa());
+            if (seccion == "Abandonament") return CrearModuloConEstado(new UcAbandonament());
+            if (seccion == "Jocs") return new AppEmocions.Controls.UcJocs { Dock = DockStyle.Fill };
+            if (seccion == "Usuaris") return CrearModuloConEstado(new UcUsuaris());
+            if (seccion == "Dades") return CrearModuloConEstado(new UcDades());
+
+            // NUEVO: pantalla de Configuració
+            if (seccion == "Configuració") return new UcConfiguracio { Dock = DockStyle.Fill };
+
+            if (seccion == "Tauler")
             {
                 var tauler = new UcTauler();
                 tauler.EstadoCambiado += MostrarEstado;
@@ -108,6 +118,8 @@ namespace AppEmocions.Forms
             });
             return ph;
         }
+
+
 
         private void MostrarEstado(string msg, bool err) { lblEstado.Text = msg; lblEstado.ForeColor = err ? TemaApp.RojoError : TemaApp.Gris; lblEstado.Visible = msg.Length > 0; }
         private void AbrirAltaInfant()
