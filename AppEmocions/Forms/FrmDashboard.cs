@@ -89,7 +89,12 @@ namespace AppEmocions.Forms
 
         private UserControl CrearModulo(string seccion)
         {
-            if (seccion == "Infants") return CrearModuloConEstado(new UcInfants()); if (seccion == "Comparativa") return CrearModuloConEstado(new UcComparativa()); if (seccion == "Abandonament") return CrearModuloConEstado(new UcAbandonament()); if (seccion == "Jocs") return new AppEmocions.Controls.UcJocs { Dock = DockStyle.Fill }; if (seccion == "Usuaris") return CrearModuloConEstado(new UcUsuaris()); if (seccion == "Dades") return CrearModuloConEstado(new UcDades()); if (seccion == "Tauler")
+            if (seccion == "Infants") return CrearModuloConEstado(new UcInfants()); 
+            if (seccion == "Comparativa") return CrearModuloConEstado(new UcComparativa()); 
+            if (seccion == "Abandonament") return CrearModuloConEstado(new UcAbandonament()); 
+            if (seccion == "Jocs") return new AppEmocions.Controls.UcJocs { Dock = DockStyle.Fill }; 
+            if (seccion == "Usuaris") return CrearModuloConEstado(new UcUsuaris()); if (seccion == "Dades") 
+                return CrearModuloConEstado(new UcDades()); if (seccion == "Tauler")
             {
                 var tauler = new UcTauler();
                 tauler.EstadoCambiado += MostrarEstado;
